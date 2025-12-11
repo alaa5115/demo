@@ -1,0 +1,9 @@
+Flask
+flask-cors
+gunicorn
+Pillow
+numpy
+tensorflow
+tf-keras-vis
+scikit-image
+reportlab

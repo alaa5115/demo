@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكي أبشر: خدمة التحقق الأمني - صِدق</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ========================================================= */
+        /* 🎨 Absher-Like Overrides - لجعلها تبدو رسمية وأنيقة */
+        /* ========================================================= */
+        body {
+            /* تجاهل الألوان الداكنة في styles.css لهذا العرض */
+            background-color: #f7f7f7; 
+            color: #333;
+            direction: rtl;
+            font-family: 'Tajawal', sans-serif;
+            text-align: right;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden; /* لضمان عدم خروج الهيدر/الفوتر */
+        }
+        
+        /* شريط رأس أبشر (اللون الرسمي تقريبا) */
+        .abshr-header {
+            background-color: #004b93; /* أزرق داكن رسمي */
+            color: white;
+            padding: 15px 30px;
+            text-align: right;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+        .abshr-logo-mock { 
+            font-size: 1.5rem; 
+            font-weight: 900; 
+            letter-spacing: 1px;
+            color: #ffc107; /* لون مميز للشعار (أصفر/ذهبي) */
+        }
+        
+        /* بطاقة المحتوى والرفع */
+        #analysis-upload.card {
+            border: none;
+            box-shadow: none;
+            padding: 30px;
+            background-color: white;
+        }
+        
+        /* تنسيق نتائج القرار */
+        .abshr-verdict-section {
+            padding: 40px;
+            margin-top: 0;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+        
+        .verdict-title { 
+            font-size: 2.2rem; 
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+        .verdict-message { 
+            font-size: 1.2rem; 
+            font-weight: 400; 
+            margin-bottom: 20px;
+        }
+
+        /* تنسيق الألوان بناءً على الحالة (باستخدام متغيرات styles.css) */
+        .verdict-container {
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .verdict-clean { 
+            background-color: var(--color-success); 
+            color: white; 
+        }
+        .verdict-tainted { 
+            background-color: var(--color-error); 
+            color: white; 
+        }
+        .verdict-caution { 
+            background-color: var(--color-caution); 
+            color: #333; /* لون نص داكن للخلفية الفاتحة */
+        }
+        
+        /* أزرار الإجراءات */
+        .abshr-action-btns {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* تخصيص زر التحقق الرئيسي بلون أبشر */
+        #check-btn {
+            background-color: #004b93; 
+            border-color: #004b93;
+            font-size: 1.1rem;
+            padding: 12px 25px;
+            transition: background-color 0.2s;
+        }
+        #check-btn:hover {
+            background-color: #003366; 
+        }
+        
+        /* التذييل (Footer) لمحاكاة بيئة العمل */
+        .abshr-footer {
+            background-color: #eee;
+            color: #333;
+            padding: 10px 30px;
+            font-size: 0.9rem;
+            text-align: center;
+            border-top: 5px solid #ffc107; /* شريط سفلي مميز (ذهبي/أصفر) */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="abshr-header">
+            <div class="abshr-logo-mock">أبشر - وزارة الداخلية</div>
+            <div>خدمة التحقق من الوثائق (تكامل صِدق)</div>
+        </header>
+        
+        <section id="analysis-upload" class="card">
+            <h2 style="color: #004b93; text-align: center; border-bottom: 2px solid #ddd; padding-bottom: 15px; margin-bottom: 25px;">إدخال وتدقيق الوثيقة الأمنية</h2>
+            
+            <form id="abshr-upload-form">
+                <label for="image-upload" style="display: block; margin-bottom: 10px; font-weight: 700; color: #333;">رفع الوثيقة للمراجعة الأمنية:</label>
+                <input type="file" id="image-upload" name="image-upload" accept="image/*" required>
+                
+                <p style="color: #666; text-align: center; font-size: 0.95rem; margin: 15px 0 25px 0;">**نظام التدقيق الأمني:** سيتم إرسال الوثيقة مباشرة لخدمة صِدق عبر API آمنة للتحليل الجنائي.</p>
+                
+                <button type="submit" id="check-btn" class="btn-primary" style="width: 100%;">إرسال للتحقق الأمني والمقارنة</button>
+            </form>
+            
+            <div id="loading-spinner" class="spinner-border text-primary hidden" role="status" style="margin-top: 20px; text-align: center; width: 100%;"></div>
+        </section>
+
+        <section id="abshr-results" class="abshr-verdict-section hidden">
+            
+            <div id="verdict-container" class="verdict-container">
+                <h3 class="verdict-title" id="final-verdict-title">القرار الأمني النهائي</h3>
+                <p class="verdict-message" id="final-verdict-message">جاري تحليل البيانات...</p>
+                <div style="font-size: 1.1rem; font-weight: 800; color: #004b93; margin-bottom: 15px;">
+                    درجة الثقة في أصالة الوثيقة (Sidq Score): <span id="confidence-score">--%</span>
+                </div>
+
+                <div class="abshr-action-btns">
+                    <button id="download-report-btn" class="btn-secondary hidden">تحميل تقرير الأدلة الجنائية (مختوم وموثق)</button> 
+                    
+                    <button id="file-report-btn" class="btn-primary hidden">تقديم بلاغ أمني فوري</button>
+                </div>
+            </div>
+            
+        </section>
+        
+        <footer class="abshr-footer">
+            جميع الحقوق محفوظة. المنصة الوطنية الموحدة - المملكة العربية السعودية &copy; 2024
+        </footer>
+
+    </div>
+
+    <script src="scripts.js"></script> 
+</body>
+</html>
