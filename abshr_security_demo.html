@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكي أبشر: خدمة التحقق الأمني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* تنسيق خاص بصفحة المحاكاة لإعطاء شعور رسمي - تم التوحيد للأخضر والأبيض */
+        .abshr-header {
+            background-color: var(--color-primary); /* الأخضر الأساسي */
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px 8px 0 0;
+            text-align: right;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .abshr-verdict-section {
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .verdict-clean { background-color: var(--color-success); color: white; }
+        .verdict-caution { background-color: var(--color-caution); color: var(--color-text); }
+        .verdict-forged { background-color: var(--color-error); color: white; }
+        .verdict-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        .verdict-message {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .abshr-seal {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 20px;
+            color: var(--color-hint);
+        }
+        .abshr-action-btns {
+            margin-top: 25px;
+        }
+        .btn-secondary {
+            /* زر ثانوي ذو خلفية بيضاء ونص وإطار أخضر */
+            background-color: #FFFFFF; 
+            color: var(--color-primary); 
+            border: 1px solid var(--color-primary); 
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 10px;
+        }
+        .btn-secondary:hover {
+            background-color: var(--color-primary); /* لون أخضر عند التحويم */
+            color: white; /* نص أبيض عند التحويم */
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas> 
+    
+    <div class="navbar">
+        <a href="index.html"> التحليل الداخلي (صدق)</a>
+        <a href="abshr_security_demo.html"> محاكاة تكامل أبشر 🔒</a>
+    </div>
+
+    <div class="container">
+        
+        <header>
+            <div class="abshr-header">
+                <span>محاكاة أبشر | خدمة التحقق من الوثائق الأمنية</span>
+                <img src="abshr-logo.png" alt="شعار أبشر" style="height: 35px; filter: invert(100%);">
+            </div>
+            
+            <h1 style="text-align: right; margin-top: 20px;">التحقق من أصالة وثيقة مُحَمَّلة</h1>
+            <p style="text-align: right; color: var(--color-hint); font-weight: 700; font-size: 1.1rem;">يتم استخدام محرك صِدق الأمني للتحليل الفوري.</p>
+        </header>
+
+        <section id="analysis-upload" class="card">
+            <h2>رفع الوثيقة المشكوك فيها</h2>
+            <form id="abshr-upload-form" enctype="multipart/form-data">
+                <input type="file" id="image-upload" name="image" accept="image/*" required style="margin-bottom: 20px; display: block;">
+                
+                <p id="abshr-status-msg" style="color: var(--color-hint); text-align: center; font-size: 1rem; margin-bottom: 15px;">**ملاحظة:** سيتم إرسال الملف مباشرة لـ صِدق عبر API آمن.</p>
+                
+                <button type="submit" id="check-btn" class="btn-primary" style="width: 100%;">إرسال للتحقق الأمني (خدمة صِدق)</button>
+            </form>
+            
+            <div id="loading-spinner" class="spinner-border text-primary hidden" role="status" style="margin-top: 20px;"></div>
+        </section>
+
+        <section id="abshr-results" class="abshr-verdict-section hidden">
+            
+            <div id="verdict-container">
+                <h3 class="verdict-title" id="final-verdict-title">القرار الأمني النهائي</h3>
+                <p class="verdict-message" id="final-verdict-message">جاري تحليل البيانات...</p>
+                <div style="font-size: 1.1rem; font-weight: 700;">درجة الثقة في أصالة الوثيقة (Sidq Score): <span id="confidence-score">--%</span></div>
+
+                <div class="abshr-action-btns">
+                    <button id="download-report-btn" class="btn-secondary hidden">تحميل تقرير الأدلة الجنائية (مختوم)</button>
+                    <button id="file-report-btn" class="btn-primary hidden">تقديم بلاغ أمني فوري 🚨</button>
+                </div>
+            </div>
+            
+            <p class="abshr-seal">**نتيجة مُوثقة:** تم التحقق من البيانات بواسطة محرك صِدق للأمن الرقمي.</p>
+
+        </section>
+
+    </div>
+
+    <script src="scripts.js"></script> 
+</body>
+</html>
